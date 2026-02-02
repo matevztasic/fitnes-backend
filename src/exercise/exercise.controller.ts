@@ -1,17 +1,14 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { ExerciseService } from './exercise.service';
-
+import { CreateExerciseDto } from './dto/create-exercise.dto';
 @Controller('exercises')
 export class ExerciseController {
   constructor(private readonly exerciseService: ExerciseService) {}
 
 
   @Post()
-  create(
-      @Body()
-      body: { name: string; weight: number; reps: number; workoutid: string },
-  ) {
-    return this.exerciseService.create(body);
+  create(@Body() dto: CreateExerciseDto) {
+    return this.exerciseService.create(dto);
   }
 
 

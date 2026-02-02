@@ -19,6 +19,6 @@ export class Exercise {
     is_personal_best: boolean;
 
     @ManyToOne(() => Workout, workout => workout.exercises)
-    @JoinColumn({ name: 'workoutid' }) // FK na workout.id
+    @JoinColumn({ name: 'workoutid' })
     workout: Workout;
 }

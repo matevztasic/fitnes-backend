@@ -5,17 +5,17 @@ import { Exercise } from './exercise.entity';
 @Entity()
 export class Workout {
     @PrimaryGeneratedColumn('uuid')
-    id: string; // PK
-
-    @ManyToOne(() => User, user => user.workouts)
-    @JoinColumn({ name: 'userid' }) // FK na user.id
-    user: User;
+    id: string;
 
     @Column()
     date: Date;
 
     @Column({ nullable: true })
-    note: string;
+    note?: string;
+
+    @ManyToOne(() => User, user => user.workouts, { nullable: true })
+    @JoinColumn({ name: 'userid' })
+    user?: User; // ✅ undefined namesto null
 
     @OneToMany(() => Exercise, exercise => exercise.workout)
     exercises: Exercise[];

@@ -5,6 +5,7 @@ import { User } from './entities/user.entity';
 import { Workout } from './entities/workout.entity';
 import { Exercise } from './entities/exercise.entity';
 import { ExerciseModule } from './exercise/exercise.module';
+import {WorkoutsModule} from "./workouts/workout.module";
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { ExerciseModule } from './exercise/exercise.module';
       entities: [User, Workout, Exercise],
       synchronize: false,
     }),
+    WorkoutsModule,
     ExerciseModule,
   ],
 })
